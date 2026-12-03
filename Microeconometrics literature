@@ -1,0 +1,61 @@
+# PhD Microeconometrics: Core Papers and Methods
+
+Curated coursework bibliography for applied microeconometrics. It emphasizes research design, identification, and interpretation. Read the original articles and document which version you cite; a method's use in a published paper does not remove the need to assess its assumptions in a new setting.
+
+## 1. Potential outcomes and causal inference
+
+- **Neyman, Jerzy (1923; English translation 1990).** “On the Application of Probability Theory to Agricultural Experiments.” *Statistical Science* 5(4): 465–480. [DOI](https://doi.org/10.1214/ss/1177012031). Foundational randomization-based treatment-effect framework.
+- **Rubin, Donald B. (1974).** “Estimating Causal Effects of Treatments in Randomized and Nonrandomized Studies.” *Journal of Educational Psychology* 66(5): 688–701. [DOI](https://doi.org/10.1037/h0037350). Develops the potential-outcomes perspective for causal effects in randomized and observational studies.
+- **Imbens, Guido W., and Donald B. Rubin (2015).** *Causal Inference for Statistics, Social, and Biomedical Sciences: An Introduction*. Cambridge University Press. [Publisher and DOI](https://doi.org/10.1017/CBO9781139025751). A formal text on potential outcomes, experiments, observational studies, and identification.
+
+## 2. Experiments and program evaluation
+
+- **Banerjee, Abhijit V., Esther Duflo, Rachel Glennerster, and Cynthia Kinnan (2015).** “The Miracle of Microfinance? Evidence from a Randomized Evaluation.” *American Economic Journal: Applied Economics* 7(1): 22–53. [AEA article](https://doi.org/10.1257/app.20130533). Illustrates randomized evaluation and the importance of specifying which outcomes and populations an intervention affects.
+- **Angrist, Joshua D., and Jörn-Steffen Pischke (2009).** *Mostly Harmless Econometrics: An Empiricist’s Companion*. Princeton University Press. [Publisher](https://press.princeton.edu/books/paperback/9780691120355/mostly-harmless-econometrics). Practical guide to research design and applied causal inference; includes IV, difference-in-differences, regression discontinuity, matching, and inference.
+
+## 3. Difference-in-differences
+
+- **Card, David, and Alan B. Krueger (1994).** “Minimum Wages and Employment: A Case Study of the Fast-Food Industry in New Jersey and Pennsylvania.” *American Economic Review* 84(4): 772–793. [AEA article](https://www.aeaweb.org/articles?id=10.1257/aer.84.4.772). Landmark empirical application of a comparison-group design; its conclusions depend on the comparison and identifying assumptions.
+- **Callaway, Brantly, and Pedro H. C. Sant’Anna (2021).** “Difference-in-Differences with Multiple Time Periods.” *Journal of Econometrics* 225(2): 200–230. [DOI](https://doi.org/10.1016/j.jeconom.2020.12.001). Develops group-time treatment-effect tools for multiple-period and staggered-treatment settings.
+
+## 4. Instrumental variables
+
+- **Angrist, Joshua D., and Alan B. Krueger (1991).** “Does Compulsory School Attendance Affect Schooling and Earnings?” *Quarterly Journal of Economics* 106(4): 979–1014. [DOI](https://doi.org/10.2307/2937954). Classic applied IV design using compulsory-schooling variation; study the instrument's relevance and exclusion argument rather than copying the specification mechanically.
+- **Imbens, Guido W., and Joshua D. Angrist (1994).** “Identification and Estimation of Local Average Treatment Effects.” *Econometrica* 62(2): 467–475. [DOI](https://doi.org/10.2307/2951620). Clarifies the interpretation of IV estimates as local average treatment effects under assumptions including instrument independence, exclusion, and monotonicity.
+
+## 5. Regression discontinuity
+
+- **Hahn, Jinyong, Petra Todd, and Wilbert van der Klaauw (2001).** “Identification and Estimation of Treatment Effects with a Regression-Discontinuity Design.” *Econometrica* 69(1): 201–209. [DOI](https://doi.org/10.1111/1468-0262.00183). Foundational identification and estimation treatment for RD designs. Credibility depends on continuity around the cutoff and the absence of precise manipulation or other discontinuous changes.
+
+## 6. Matching and selection on observables
+
+- **Rosenbaum, Paul R., and Donald B. Rubin (1983).** “The Central Role of the Propensity Score in Observational Studies for Causal Effects.” *Biometrika* 70(1): 41–55. [DOI](https://doi.org/10.1093/biomet/70.1.41). Shows how the propensity score can balance observed covariates under conditional independence and overlap; it cannot adjust for unobserved confounding by itself.
+- **Heckman, James J., Hidehiko Ichimura, and Petra E. Todd (1997).** “Matching as an Econometric Evaluation Estimator: Evidence from Evaluating a Job Training Programme.” *Review of Economic Studies* 64(4): 605–654. [DOI](https://doi.org/10.2307/2971733). Develops and applies matching estimators while highlighting the role of selection and comparison-group quality.
+
+## 7. Panel data and dynamic models
+
+- **Arellano, Manuel, and Stephen Bond (1991).** “Some Tests of Specification for Panel Data: Monte Carlo Evidence and an Application to Employment Equations.” *Review of Economic Studies* 58(2): 277–297. [DOI](https://doi.org/10.2307/2297968). Develops specification tests and a GMM approach for dynamic panel models; requires careful attention to instrument validity and finite-sample behavior.
+- **Wooldridge, Jeffrey M. (2010).** *Econometric Analysis of Cross Section and Panel Data*, 2nd edition. MIT Press. [Publisher](https://mitpress.mit.edu/9780262232586/econometric-analysis-of-cross-section-and-panel-data-second-edition/). Graduate-level reference for cross-sectional and panel methods, nonlinear models, and treatment effects.
+
+## 8. Cluster-robust inference
+
+- **Cameron, A. Colin, and Douglas L. Miller (2015).** “A Practitioner’s Guide to Cluster-Robust Inference.” *Journal of Human Resources* 50(2): 317–372. [Journal article](https://jhr.uwpress.org/content/50/2/317). Practical discussion of when clustering is needed, few-cluster concerns, and alternatives. Choose the clustering level based on sampling and treatment assignment, not by convention alone.
+
+## 9. Heterogeneous treatment effects
+
+- **Heckman, James J., and Edward J. Vytlacil (2005).** “Structural Equations, Treatment Effects, and Econometric Policy Evaluation.” *Econometrica* 73(3): 669–738. [DOI](https://doi.org/10.1111/j.1468-0262.2005.00594.x). Develops a framework for treatment-effect heterogeneity, selection, and policy evaluation; clarifies that IV estimands can weight heterogeneous effects differently.
+
+## 10. Suggested coursework workflow
+
+1. State the estimand and target population before choosing an estimator.
+2. Draw the assignment or selection process and specify the source of identifying variation.
+3. List identifying assumptions explicitly and explain which can be probed empirically.
+4. Check data construction, missingness, measurement error, overlap, and sample attrition.
+5. Use standard errors consistent with assignment and dependence in the data; report the number of clusters where relevant.
+6. Report units, effect sizes, confidence intervals, and robustness checks—not only p-values.
+7. Distinguish internal validity, external validity, and predictive accuracy.
+8. For the marriage-market project, treat any AI or demographic coefficient as descriptive unless the research design supports a causal interpretation. Synthetic demonstration data cannot substantiate claims about real Indian populations.
+
+## Bibliographic note
+
+Links are publisher, DOI, or journal sources where available. Confirm page ranges, edition, access version, and any subsequent corrections using the publisher record before submitting formal coursework. This is a starting bibliography, not a systematic review.
