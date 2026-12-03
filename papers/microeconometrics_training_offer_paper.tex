@@ -1,0 +1,55 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\title{Randomized Training Offers and Earnings: A Reproducible Simulation Exercise}
+\author{PhD Coursework --- Applied Microeconometrics}
+\date{2026}
+\begin{document}
+\maketitle
+\begin{center}\textbf{Teaching simulation only; not real-world empirical evidence.}\end{center}
+\begin{abstract}
+This paper demonstrates an applied microeconometric evaluation of a randomized offer of job training. Since no real participant data are supplied, a seeded data-generating process creates synthetic records. We estimate the intention-to-treat (ITT) effect of a randomized offer on follow-up earnings using a difference in means and ANCOVA with pre-treatment controls, reporting HC2 heteroskedasticity-robust standard errors. An adjusted association between training receipt and earnings illustrates why selection into treatment does not support a causal interpretation. Python and R scripts are provided. Results are methodological demonstrations only and must not be represented as evidence about real workers, programs, or populations.
+\end{abstract}
+\section{Research question and estimand}
+The question is the causal effect of being \emph{offered} a training program on follow-up earnings in a randomized-offer design. The primary estimand is
+\[
+\text{ITT}=E[Y_i\mid Z_i=1]-E[Y_i\mid Z_i=0],
+\]
+where $Z_i$ denotes randomized offer assignment and $Y_i$ follow-up earnings. This is the effect of an offer, including non-participation, not the effect of completing training.
+\section{Simulated data and design}
+The Python generator creates 2,000 fictional observations by default with a fixed seed. It generates age, education, urban residence, baseline earnings, randomized offer assignment, offer-induced take-up, and follow-up earnings. An unobserved motivation variable affects both take-up and earnings, creating selection into receipt. It is included only to make the teaching mechanism explicit and is not used as an analysis control. No real records are used.
+
+Assignment is generated independently of baseline characteristics. The ANCOVA model is
+\[
+Y_i=\alpha+\tau Z_i+\gamma Y_{i0}+X_i'\delta+\varepsilon_i,
+\]
+where $Y_{i0}$ is baseline earnings and $X_i$ contains age, education, and urban residence. Under random assignment, no interference, consistent measurement, and non-differential outcome observation, $\tau$ identifies the ITT in this simulated experiment. Baseline controls may improve precision; they are not required to repair confounding in a valid randomized assignment.
+\section{Estimation and inference}
+The unadjusted estimator compares mean follow-up earnings by offer status. The adjusted OLS ANCOVA uses only pre-treatment covariates and HC2 robust standard errors. Report the estimate, standard error, $p$-value, 95\% confidence interval, sample size, and $R^2$. A $p$-value is not an effect size, and statistical significance does not establish substantive importance.
+
+A third regression substitutes treatment receipt for randomized offer. This is an \textbf{association only}: motivation affects both take-up and earnings, so participants differ for reasons beyond training. It is not a causal treatment-on-the-treated estimate. An IV analysis using randomized offers would require additional assumptions (exclusion, relevance, monotonicity, and a well-defined treatment); this exercise does not claim or estimate that parameter.
+\section{Reproducibility}
+From the repository root:
+\begin{verbatim}
+python -m pip install -r requirements-microeconometrics.txt
+python scripts/generate_microeconometrics_data.py
+python scripts/analyze_microeconometrics.py
+Rscript scripts/analyze_microeconometrics.R
+\end{verbatim}
+The Python and R analyses read the same generated CSV. Result tables are saved under \texttt{outputs/}. Small formatting differences may arise across software versions.
+\section{Limitations}
+This is a simulation-based methods exercise, not an evaluation of an actual program. Coefficients follow from chosen simulation parameters and random noise. The example imposes valid random assignment and no interference; it does not establish these conditions for real programs. It does not assess program costs, welfare, distributional impacts, or external validity.
+\section{Conclusion}
+The central lesson is estimand discipline: randomized assignment identifies the effect of an offer under design assumptions, while an adjusted comparison by receipt can remain confounded. Replace synthetic data with ethically collected, documented, appropriately authorized data before making substantive claims.
+\section{References}
+\begin{itemize}
+\item Angrist, Joshua D., and Jörn-Steffen Pischke. 2009. \emph{Mostly Harmless Econometrics: An Empiricist's Companion}. Princeton University Press. \url{https://press.princeton.edu/books/paperback/9780691120355/mostly-harmless-econometrics}.
+\item Imbens, Guido W., and Donald B. Rubin. 2015. \emph{Causal Inference for Statistics, Social, and Biomedical Sciences: An Introduction}. Cambridge University Press. \url{https://doi.org/10.1017/CBO9781139025751}.
+\item Neyman, Jerzy. 1923 [1990]. “On the Application of Probability Theory to Agricultural Experiments.” \emph{Statistical Science} 5(4): 465--480. \url{https://doi.org/10.1214/ss/1177012031}.
+\item Rubin, Donald B. 1974. “Estimating Causal Effects of Treatments in Randomized and Nonrandomized Studies.” \emph{Journal of Educational Psychology} 66(5): 688--701. \url{https://doi.org/10.1037/h0037350}.
+\end{itemize}
+\end{document}
