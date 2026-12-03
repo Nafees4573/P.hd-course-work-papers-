@@ -1,3 +1,124 @@
+# Microeconomic Theory — Course Outline and Linked Readings
+
+**Six-week PhD course outline** · Companion to the existing `Microeconomic theory` notes.  
+**Link convention:** Google Scholar title searches are provided for discovery. Verify the edition, volume, issue, pages, and publication status before citation. Stable DOI links are included when confidently identified.
+
+## 1. Introduction, overview, and tools
+
+Topics: course overview; microeconomic models; optimization, Lagrangians, and the envelope theorem.
+
+- [Varian, *Intermediate Microeconomics*, chapters 26–27](https://scholar.google.com/scholar?q=Hal+Varian+Intermediate+Microeconomics+chapters+26+27)
+- [Mas-Colell, Whinston & Green, *Microeconomic Theory*, Mathematical Appendix](https://scholar.google.com/scholar?q=Mas-Colell+Whinston+Green+Microeconomic+Theory+Mathematical+Appendix)
+- [Kreps, *A Course in Microeconomic Theory*, Appendix 1](https://scholar.google.com/scholar?q=David+Kreps+A+Course+in+Microeconomic+Theory+Appendix+1)
+- [Nicholson & Snyder, *Microeconomic Theory: Basic Principles and Extensions*, chapters 1–2](https://scholar.google.com/scholar?q=Nicholson+Snyder+Microeconomic+Theory+chapters+1+2)
+
+## 2. Choice theory, preferences, and utility
+
+- [Varian, chapters 7 and 11](https://scholar.google.com/scholar?q=Hal+Varian+Intermediate+Microeconomics+chapters+7+11)
+- [Mas-Colell, Whinston & Green, chapters 1 and 6](https://scholar.google.com/scholar?q=Mas-Colell+Whinston+Green+Microeconomic+Theory+chapters+1+6)
+- [Kreps, chapters 2–3](https://scholar.google.com/scholar?q=David+Kreps+A+Course+in+Microeconomic+Theory+chapters+2+3)
+- [Nicholson & Snyder, chapters 3 and 9](https://scholar.google.com/scholar?q=Nicholson+Snyder+Microeconomic+Theory+chapters+3+9)
+- [Kreps (1988), *Notes on the Theory of Choice*](https://scholar.google.com/scholar?q=David+M+Kreps+1988+Notes+on+the+Theory+of+Choice)
+
+### 2.1 Rationality, utility, and indifference curves
+- [Leibenstein (1950), “Bandwagon, Snob, and Veblen Effects in the Theory of Consumers' Demand,” *Quarterly Journal of Economics*](https://scholar.google.com/scholar?q=Leibenstein+Bandwagon+Snob+Veblen+Effects+Theory+Consumers+Demand+1950)
+- [Simon (1959), “Theories of Decision-Making in Economics and Behavioral Science,” *American Economic Review*](https://scholar.google.com/scholar?q=Herbert+Simon+Theories+of+Decision-Making+in+Economics+and+Behavioral+Science+1959)
+- [Simon (1978), “Rationality as Process and as Product of Thought,” *AER Papers and Proceedings*](https://scholar.google.com/scholar?q=Herbert+Simon+Rationality+as+Process+and+as+Product+of+Thought+1978)
+- [Stigler (1950), “The Development of Utility Theory,” parts I–II, *Journal of Political Economy*](https://scholar.google.com/scholar?q=George+Stigler+Development+of+Utility+Theory+1950)
+- [Tversky & Kahneman (1981), “The Framing of Decisions and the Psychology of Choice,” *Science*](https://doi.org/10.1126/science.7455683)
+
+### 2.2 Von Neumann–Morgenstern expected utility
+- [Machina (1982), “‘Expected Utility’ Analysis Without the Independence Axiom,” *Econometrica*](https://scholar.google.com/scholar?q=Machina+Expected+Utility+Analysis+Without+the+Independence+Axiom+1982)
+- [Pollak (1967), “Additive von Neumann–Morgenstern Utility Functions,” *Econometrica*](https://scholar.google.com/scholar?q=Pollak+Additive+von+Neumann-Morgenstern+Utility+Functions+1967)
+- [McCloskey (1989), “The Open Fields of England: Rent, Risk, and the Rate of Interest, 1300–1815”](https://scholar.google.com/scholar?q=McCloskey+Open+Fields+of+England+Rent+Risk+Rate+of+Interest+1300+1815)
+- [Arrow (1963), “Uncertainty and the Welfare Economics of Medical Care,” *American Economic Review*](https://scholar.google.com/scholar?q=Arrow+Uncertainty+and+the+Welfare+Economics+of+Medical+Care+1963)
+
+## 3. Choice and the theory of demand
+
+- [Varian, chapters 7–10](https://scholar.google.com/scholar?q=Hal+Varian+Intermediate+Microeconomics+chapters+7+8+9+10)
+- [Mas-Colell, Whinston & Green, chapters 1–4](https://scholar.google.com/scholar?q=Mas-Colell+Whinston+Green+Microeconomic+Theory+chapters+1+2+3+4)
+- [Nicholson & Snyder, chapters 3–7](https://scholar.google.com/scholar?q=Nicholson+Snyder+Microeconomic+Theory+chapters+3+4+5+6+7)
+- [Deaton & Muellbauer (1980), *Economics and Consumer Behavior*](https://scholar.google.com/scholar?q=Deaton+Muellbauer+Economics+and+Consumer+Behavior+1980)
+- [Houthakker (1961), “The Present State of Consumer Theory,” *Econometrica*](https://scholar.google.com/scholar?q=Houthakker+Present+State+of+Consumer+Theory+1961)
+- [Houthakker (1960), “Additive Preferences,” *Econometrica*](https://scholar.google.com/scholar?q=Houthakker+Additive+Preferences+1960)
+- [Samuelson (1947), *Foundations of Economic Analysis*, chapter 5](https://scholar.google.com/scholar?q=Samuelson+Foundations+of+Economic+Analysis+1947+chapter+5)
+
+### 3.1–3.7 Selected readings
+- [Blackorby et al., “Homothetic Separability and Consumer Budgeting,” *Econometrica*](https://scholar.google.com/scholar?q=Homothetic+Separability+and+Consumer+Budgeting+Blackorby)
+- [Dwyer & Lindsey (1984), “Robert Giffen and the Irish Potato,” *American Economic Review*](https://scholar.google.com/scholar?q=Dwyer+Lindsey+Robert+Giffen+and+the+Irish+Potato+1984)
+- [Koo & Haverkamp (1972), “Structure of Revealed Preference,” *Journal of Political Economy*](https://scholar.google.com/scholar?q=Koo+Haverkamp+Structure+of+Revealed+Preference+1972)
+- [Diamond & McFadden (1974), “Some Uses of the Expenditure Function in Public Finance,” *Journal of Public Economics*](https://scholar.google.com/scholar?q=Diamond+McFadden+Some+Uses+of+the+Expenditure+Function+in+Public+Finance+1974)
+- [Hausman (1981), “Labor Supply,” in *How Taxes Affect Economic Behavior*](https://scholar.google.com/scholar?q=Jerry+Hausman+Labor+Supply+How+Taxes+Affect+Economic+Behavior+1981)
+- [Berndt, Griliches & Rosett (1993), “Auditing the Producer Price Index,” *Journal of Business & Economic Statistics*](https://scholar.google.com/scholar?q=Berndt+Griliches+Rosett+Auditing+Producer+Price+Index+1993)
+- [Blackorby & Russell (1978), “Indices and Subindices of the Cost of Living,” *International Economic Review*](https://scholar.google.com/scholar?q=Blackorby+Russell+Indices+and+Subindices+of+the+Cost+of+Living+1978)
+- [Boskin Commission (1996), *Toward a More Accurate Measure of the Cost of Living*](https://scholar.google.com/scholar?q=Boskin+Commission+Toward+a+More+Accurate+Measure+of+the+Cost+of+Living)
+- [Braithwait (1980), “The Substitution Bias of the Laspeyres Price Index,” *American Economic Review*](https://scholar.google.com/scholar?q=Braithwait+Substitution+Bias+Laspeyres+Price+Index+1980)
+- [Fisher & Shell (1972), *The Economic Theory of Price Indices*](https://scholar.google.com/scholar?q=Fisher+Shell+Economic+Theory+of+Price+Indices+1972)
+- [Lau (1979), “On Exact Index Numbers,” *Review of Economics and Statistics*](https://scholar.google.com/scholar?q=Lau+On+Exact+Index+Numbers+1979)
+
+## 4. Production and supply
+
+- [Nicholson & Snyder, chapters 11–14](https://scholar.google.com/scholar?q=Nicholson+Snyder+Microeconomic+Theory+chapters+11+12+13+14)
+- [Varian, chapters 1–6](https://scholar.google.com/scholar?q=Hal+Varian+Intermediate+Microeconomics+chapters+1+2+3+4+5+6)
+- [Mas-Colell, Whinston & Green, chapter 6](https://scholar.google.com/scholar?q=Mas-Colell+Whinston+Green+Microeconomic+Theory+chapter+6)
+- [Kreps, chapters 7 and 19–20](https://scholar.google.com/scholar?q=David+Kreps+A+Course+in+Microeconomic+Theory+chapters+7+19+20)
+- [Machlup (1951), “On the Meaning of Marginal Product”](https://scholar.google.com/scholar?q=Machlup+On+the+Meaning+of+Marginal+Product+1951)
+- [Zimmerman (1982), “Learning Effects and the Commercialization of New Energy Technologies,” *Bell Journal of Economics*](https://scholar.google.com/scholar?q=Zimmerman+Learning+Effects+Commercialization+New+Energy+Technologies+1982)
+- [McFadden, “Cost, Revenue, and Profit Functions,” in *Production Economics*](https://scholar.google.com/scholar?q=McFadden+Cost+Revenue+Profit+Functions+Production+Economics)
+- [Diamond & McFadden (1974), “Some Uses of the Expenditure Function in Public Finance”](https://scholar.google.com/scholar?q=Diamond+McFadden+Some+Uses+of+the+Expenditure+Function+in+Public+Finance+1974)
+- [Athey, Milgrom & Roberts, *Monotone Methods for Comparative Statics Analyses*](https://scholar.google.com/scholar?q=Athey+Milgrom+Roberts+Monotone+Methods+Comparative+Statics+Analyses)
+- [Milgrom & Roberts (1990), “The Economics of Modern Manufacturing”](https://scholar.google.com/scholar?q=Milgrom+Roberts+Economics+of+Modern+Manufacturing+1990)
+- [Milgrom & Roberts (1992), *Economics, Organization, and Management*, chapter 1](https://scholar.google.com/scholar?q=Milgrom+Roberts+Economics+Organization+and+Management+1992+chapter+1)
+- [Stigler (1951), “The Division of Labor Is Limited by the Extent of the Market,” *Journal of Political Economy*](https://doi.org/10.1086/257075)
+
+## 5. Prices and markets
+
+- [Varian, chapters 13–14](https://scholar.google.com/scholar?q=Hal+Varian+Intermediate+Microeconomics+chapters+13+14)
+- [Mas-Colell, Whinston & Green, chapters 10 and 12](https://scholar.google.com/scholar?q=Mas-Colell+Whinston+Green+Microeconomic+Theory+chapters+10+12)
+- [Kreps, chapters 8–9](https://scholar.google.com/scholar?q=David+Kreps+A+Course+in+Microeconomic+Theory+chapters+8+9)
+- [Nicholson & Snyder, chapters 15–21](https://scholar.google.com/scholar?q=Nicholson+Snyder+Microeconomic+Theory+chapters+15+16+17+18+19+20+21)
+- [Bishop (1968), “The Effects of Specific and Ad Valorem Taxes”](https://scholar.google.com/scholar?q=Bishop+Effects+of+Specific+and+Ad+Valorem+Taxes+1968)
+- [Borenstein (1992), “The Evolution of U.S. Airline Competition”](https://scholar.google.com/scholar?q=Severin+Borenstein+Evolution+of+US+Airline+Competition+1992)
+- [Fisher (1990), “Diagnosing Monopoly,” in *Industrial Organization and the Law*](https://scholar.google.com/scholar?q=Frank+Fisher+Diagnosing+Monopoly+1990)
+
+## Bibliographic note
+
+Several entries in the supplied outline had incomplete, alternate, or inconsistent spellings. The list normalizes clear names and supplies discovery links where no stable DOI/publisher record was available. Verify editions, chapter numbering, years, issue numbers, and pages from a library or publisher before formal citation. Google Scholar can return multiple versions and preprints; do not substitute a search snippet for the original text.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 < some book Preferences > 
 
          [ winner Curse ] 
