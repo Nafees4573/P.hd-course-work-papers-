@@ -419,7 +419,7 @@ Further reading
 * Wulwick (1992), “The Folklore of H. L. Moore on the Demand for Pig Iron,” Journal of the History of Economic Thought 14(2), 168-188. A challenge to the standard account of Moore’s supposed mistake.   
 
 
-
+       ============================ An honest assessment of Giorcelli's woek =================
 
 
 To see the complete audit, check this page, and all the documentation and replication files are on 
@@ -642,3 +642,207 @@ Giorcelli, M., and P. Moser (2023), “(De)Funding the Arts: How Changes in Publ
 Armsby, H. H. (1946), Engineering, Science, and Management War Training: Final Report, U.S. Office of Education, Bulletin 1946 No. 9. The official history of the program, which describes admission by the institutions.
 
 Dooley, C. R. (1945), The Training Within Industry Report 1940-1945, War Manpower Commission. The official history of TWI, with its counts of trainers and plants.
+
+
+
+                  ============= On Weight in Econometrocs ==============
+
+In statistics, the word “weights” has been used in several fields and specializations, where it is used with different purposes and meanings. For example, in survey sampling, “weights” refers to how many people in the population each respondent can represent, or, in meta-analysis, it refers to how much each study counts toward a pooled estimate, and in price indices, it is the percentage or share attributed to each good in the basket. In this essay, I will focus specifically on weights in econometric regressions. I was inspired by a recent paper by Peter Hull, Professor of Economics at Brown, which explores more than a thousand regressions from published papers, and finds that negative weights, despite changing the sign of an estimator in some cases, may be a less serious problem in practice than the literature suggested. This paper is very interesting because, in my view, weights are still little explored in econometrics, and because the discussion is usually about estimators, but not about the weights themselves.
+
+In econometrics, the main concern about weights was, at some point, precision. In more recent work on sampling theory and causal inference, however, the work that weights do can serve other purposes, such as correcting for how the data have been sampled, or making the control and treatment groups comparable. In turn, econometricians have shown that estimators assign weights of their own to the observations, even if the researcher has not chosen any, and these weights turn out to be very important for deciding what is being estimated.
+
+However, the word “weight” can refer to three totally different things, and even applied microeconometricians can be confused about the distinction between the three. Let me be clear about these three objects. Let us start with the first. 1) Estimation weights, wᵢ, are the ones the researcher chooses, as in weighted least squares, and they decide how much of each observation goes into the estimation. 2) Outcome weights, aᵢ, describe how much each observed outcome enters the estimator, so that the estimator equals Σ aᵢyᵢ. And finally, 3) effect weights, ωᵢ, describe whose treatment effects the estimate averages, so that, under the respective identifying assumptions, the estimate equals Σ ωᵢτᵢ, where τᵢ is the effect of the treatment on unit i.
+
+These distinctions are relevant because the signs of the weights, therefore, mean different things for each object. Let me be more specific about this. A difference in means is the average outcome of the treated minus the average outcome of the controls, so that each control outcome enters with a negative outcome weight, which is basically how comparisons work. On the other hand, a negative effect weight means that the treatment effect of some units is subtracted instead of added, so that the estimator can be negative even when the treatment helped every unit. In short, a negative sign is not necessarily a problem when we talk about outcome weights, but it can be one when we talk about effect weights. And having this clear is quite important in econometric analysis.
+
+So in this essay, thanks to the inspiration of Peter Hull, I want to talk about these objects, starting with the weights chosen for precision, and answering a classic question in household survey analysis, namely whether regressions that use survey data should be weighted or not. Then, I turn to the weights used for identification, such as inverse-probability weights, and to the implicit weights that arise in analyses with the tools of the credibility revolution, such as instrumental variables and two-way fixed effects. Finally, I cover the weights that researchers now design on purpose, as in synthetic control and balancing methods, and I close with what the recent debate about negative weights has settled and what it has left open.
+
+I found this literature very worth to understand and convey, and this is a long but worthy essay. I hope you enjoy as much as I enjoy learning about econometrics.
+
+Weights for precision
+Weights in statistics are closely tied to a much older idea, least squares, which Legendre published in 1805 and Gauss in 1809. Both were combining astronomical and geodetic measurements, some of which were more accurate than others, since instruments and observing conditions differed. An accurate measurement, therefore, should count for more than an inaccurate one when the measurements are combined. Weighted least squares does this by giving each observation a weight, wᵢ, and by choosing β to minimize the weighted sum of squared errors,
+
+Σ wᵢ (yᵢ − xᵢ′β)²
+
+When wᵢ is set to the inverse of the error variance of observation i, a noisy observation, which has a large variance, receives a small weight, and so its error moves the estimate less.
+
+Aitken (1936) turned this idea into a matrix form that everyone who has taken an introductory econometrics course has seen at some point,
+
+β̂ = (X′Ω⁻¹X)⁻¹X′Ω⁻¹y
+
+If the errors have a known covariance matrix Ω and the regressors are exogenous, then β̂ is BLUE, that is, the best linear unbiased estimator. Today, β̂ is known as generalized least squares, and weighted least squares is the special case in which Ω is diagonal.
+
+However, Aitken’s formula takes Ω as given, and in practice Ω is almost never known. This is the sense in which the researcher chooses the weights. Let me be more specific. In the diagonal case, the weight on observation i is the inverse of its error variance, wᵢ = 1/σᵢ², so that, to use the formula, the researcher has to decide what those variances look like. For example, she may assume that the variance of a state average falls with the state’s population, and then she weights by population. Or she may assume that the variance depends on some regressor, and then she estimates that relation first, which is known as feasible generalized least squares. On the other hand, leaving the regression unweighted is also a choice, because ordinary least squares is the same formula with Ω proportional to the identity matrix, so that every wᵢ equals one. This is the efficient weight when all errors have the same variance and are uncorrelated. In short, the weights come from an assumption that the researcher makes about Ω, and the data can supply them only under that assumption.
+
+What happens if the assumption about Ω is wrong? It depends on whether the model for the mean is right. If E[y | x] = x′β, so that one β is common to all units, weighted and unweighted least squares converge to the same coefficient for any positive weights that depend only on the regressors, and a poor choice of weights only makes the estimate noisier. However, if the conditional mean is misspecified, for example because the true relation is curved or because the coefficient differs across units, weighted least squares converges to
+
+β(w) = (E[w(X)XX′])⁻¹ E[w(X)XY]
+
+which depends on the weighting function. The reason is that the weights now decide which observations the fitted line approximates best. In short, precision weights can change what is being estimated without anyone intending it, and the modern literature starts from that possibility.
+
+Should a regression be weighted?
+The question changed with microdata, because household surveys oversample some groups and report a sampling weight for each respondent. For a descriptive statistic about the population, the weight is needed whenever the sample is not self-weighting, since an unweighted mean then describes the sample, which differs from the population. However, for a regression the answer is less obvious, and economists argued about it for decades.
+
+Let me start with a case where the unweighted estimator fails. Manski and Lerman (1977) studied samples that are drawn on the outcome itself, as in a study of travel mode that recruits riders at the station, and they showed that weighting each observation by the ratio of its population share to its sample share restores consistency. Then, DuMouchel and Duncan (1983) gave the general answer, which is that it depends on what is assumed about the population. If the linear model is correct and selection depends only on the regressors, the weights are unnecessary. However, if coefficients differ across strata, weighted and unweighted regressions estimate different things. In turn, Wooldridge (1999) made the first case exact by showing that, with stratification on exogenous variables and under a generalized conditional information matrix equality, the unweighted estimator is the more efficient one.
+
+In addition, precision weights were questioned by Dickens (1990), who pointed out that weighting group averages by group size, which is the textbook correction for heteroskedasticity, assumes that errors are independent within groups. However, if individual errors share a group component, so that their correlation within a group is ρ, the variance of a group mean is proportional to (1 + (n − 1)ρ) / n, and the efficient weight is no longer n. It is
+
+n / (1 + (n − 1)ρ)
+
+For example, with ρ = 0.05, a group of 100 observations deserves a weight of about 16.8, as Figure 1 shows. In short, weighting states by population, when the motive is precision, can make the estimate noisier.
+
+
+
+
+Finally, Solon, Haider, and Wooldridge (2015) pulled these results together, under a title that asks the same question as this essay. In a causal analysis, a weight can serve three motives. 1) It can improve precision. 2) It can correct for endogenous sampling. 3) It can target an average effect when effects differ across units. Each motive calls for its own check, so that a researcher has to say which one applies before deciding whether to weight. In my view, the third motive is the most relevant for the rest of this essay, because it admits that a regression coefficient may be an average of different effects.
+
+Weights for identification
+Inverse-probability weights entered causal inference from sampling theory. Horvitz and Thompson (1952) had shown that, if unit i enters a sample with probability πᵢ, weighting each sampled yᵢ by 1/πᵢ and dividing by the population size gives an unbiased estimate of the population mean. In turn, a treated unit in an observational study resembles a sampled unit, because we see her treated outcome only when she is selected into treatment, with a probability that depends on her characteristics. Rosenbaum and Rubin (1983) called this probability the propensity score, e(x) = P(D = 1 | X = x), and showed that treatment is independent of the covariates given e(X). Let me be clear about what this result gives. The balancing property follows from the definition. However, identifying a causal effect needs two further assumptions, namely that potential outcomes are independent of treatment given X, and that every unit has a positive probability of each treatment status.
+
+Rosenbaum and Rubin applied the propensity score through matching and subclassification, and the weighting form developed in the missing-data literature, where Robins, Rotnitzky, and Zhao (1994) weighted each complete observation by the inverse of its probability of being observed. Applied to treatment, the same idea estimates the average effect by the sample mean of
+
+Dᵢyᵢ / e(xᵢ) − (1 − Dᵢ)yᵢ / (1 − e(xᵢ))
+
+Then, Hirano, Imbens, and Ridder (2003) showed that weighting by a nonparametric estimate of the propensity score is semiparametrically efficient, whereas weighting by the true score is not.
+
+Labor economists, meanwhile, reached the same tool by another route when DiNardo, Fortin, and Lemieux (1996) asked how much of the rise in American wage inequality between 1979 and 1988 was due to falling unionization and a falling real minimum wage. To answer, they reweighted workers so that the sample carried the attributes of the other year, and then they estimated the density of wages on the reweighted sample. As a result, the counterfactual distribution could be drawn next to the actual one.
+
+In both literatures, however, the weights are still chosen, since the researcher writes them down, and their stated purpose is to make one group resemble another. Yet they already differ from precision weights in one respect, because they are meant to change what the estimate converges to, whereas precision weights do so only when the model is misspecified.
+
+Weights nobody chose
+So far, the researcher chose every weight. However, estimators also assign weights that nobody chose. Let me start with ordinary least squares. Yitzhaki (1996) asked what an ordinary regression slope measures when the true relationship is curved, and he showed that the least squares coefficient is a weighted average of the slopes between adjacent observations, and that the weights depend only on the distribution of the regressor. For example, in a regression of spending on income, the top income decile can receive more weight than the other nine deciles combined. Nobody chose those weights, since they follow from the algebra of least squares.
+
+On the other hand, instrumental variables had been read the same way two years earlier. Imbens and Angrist (1994) showed that, with a valid instrument that moves treatment in one direction only, an instrumental variables estimate is an average effect for the people whose treatment the instrument changes, and that with several instrument values it becomes a weighted average of such local effects. Then, Heckman, Urzúa, and Vytlacil (2006) derived the weights for general instruments and showed that some of them can be negative.
+
+In addition, regression with controls has weights of its own. Angrist (1998) showed that, when treatment is as good as random given the covariates and the covariates enter in a saturated way, the coefficient on a binary treatment averages the effects within covariate cells, with weights proportional to the variance of treatment in each cell, so that
+
+β = E[e(X)(1 − e(X)) τ(X)] / E[e(X)(1 − e(X))]
+
+where τ(X) is the average effect for units with covariates X. In short, cells in which nearly everyone or nearly no one is treated count for little. Let me be more specific with a constructed example. There are five groups of equal size, so that each group is 20 percent of the population. However, the regression gives the middle group 34.7 percent of the weight and each extreme group 6.6 percent, as Figure 2 shows.
+
+
+
+
+In this example, the average effect in the population is 3.40, whereas the regression estimand is 2.57, and the gap arises with positive weights, a representative sample, and no omitted variable. Aronow and Samii (2016) drew the consequence, which is that a regression run on a representative sample estimates an effect for an “effective sample” that may look little like the population. In turn, Słoczyński (2022) added that, under his assumptions, the coefficient combines the effect on the treated and the effect on the untreated, and that the weight on each group’s effect falls as the group’s share of the sample rises.
+
+However, the population that this regression describes can also be chosen on purpose. Li, Morgan, and Zaslavsky (2018) call it the overlap population, since it gives more weight to units whose characteristics make either treatment status plausible, and they show how to target it with a weighting estimator. This population belongs to a family of estimands of the form
+
+E[h(X) τ(X)] / E[h(X)]
+
+and four members are worth naming. 1) h(X) = 1 gives the average effect in the population. 2) h(X) = e(X) gives the effect on the treated. 3) h(X) = 1 − e(X) gives the effect on the untreated. 4) h(X) = e(X)(1 − e(X)) gives the overlap population. Figure 3 compares the four. In short, the estimand that regression reaches implicitly is one that a researcher could also request explicitly.
+
+
+
+
+Let me be clear about where these regression weights come from, because they all follow from one expression. By the theorem of Frisch and Waugh (1933), the coefficient on treatment equals
+
+β̂ = Σ D̃ᵢyᵢ / Σ D̃ᵢ²
+
+where D̃ᵢ is treatment after the controls have been partialled out. So the outcome weights are aᵢ = D̃ᵢ / Σ D̃ⱼ², and, with an intercept among the controls, at least one of them is negative. Then, writing each outcome as yᵢ = yᵢ(0) + Dᵢτᵢ, where yᵢ(0) is the untreated outcome and τᵢ is the unit’s effect, gives
+
+β̂ = Σ aᵢyᵢ(0) + Σ ωᵢτᵢ, with ωᵢ = D̃ᵢDᵢ / Σ D̃ⱼ²
+
+The effect weights ωᵢ sum to one. However, two things can go wrong. 1) The first term, which contains no treatment effect, has zero expectation only under an identifying assumption such as unconfoundedness or parallel trends, together with controls that are flexible enough, since unconfoundedness with controls that enter only linearly does not remove it. So a linear estimator is always a weighted sum of outcomes, whereas its expectation is a weighted sum of effects only when that assumption holds. 2) The second term can contain negative ωᵢ, because a treated unit whose residualized treatment is negative enters with the wrong sign.
+
+Finally, the same algebra connects the three objects of the introduction. With estimation weights wᵢ, the outcome weights and the effect weights become
+
+aᵢ = wᵢD̃ᵢ / Σ wⱼD̃ⱼ² and ωᵢ = Dᵢaᵢ
+
+where D̃ᵢ is now the residual from a weighted projection. In short, positive estimation weights can produce negative outcome weights and negative effect weights, and leaving the regression unweighted, with wᵢ = 1, does not make the effect weights equal across units.
+
+In panel regressions, both problems were found. Goodman-Bacon (2021) showed that the two-way fixed effects estimate under staggered adoption is a weighted average of every two-group, two-period comparison in the data, with positive weights on the comparisons, although some comparisons use already-treated units as controls. In turn, de Chaisemartin and D’Haultfœuille (2020) expressed the same coefficient as a weighted sum of group-by-period effects, where the weights can be negative, and in two published applications they found that about half of them were. Let me be more specific with the smallest example I can build. There are two groups of equal size and three periods. An early group is treated from period 2, and a late group from period 3. Untreated outcomes are zero everywhere, so that parallel trends holds exactly, and the effects are all positive, as Figure 4 shows.
+
+
+
+
+
+The average effect on the treated cells is 2, whereas the two-way fixed effects coefficient is 1.0 × 1 − 0.5 × 4 + 0.5 × 1 = −0.5. The negative weight falls on the early group in period 3, because in that period every unit is treated, its residualized treatment is below zero, and the regression therefore uses it as a control.
+
+Other specifications, moreover, share the property, since Goldsmith-Pinkham, Hull, and Kolesár (2024) showed that when a regression includes several treatments, the coefficient on each can be contaminated by the effects of the others. Similarly, Blandhol, Bonney, Mogstad, and Torgovitsky (2026) showed that, absent further parametric assumptions, two-stage least squares with covariates keeps its reading as an average of local effects only when the covariates enter in a saturated way. Otherwise, in general, always-takers and never-takers enter the estimate, and some of them enter with negative weight.
+
+In short, these weights are different from every earlier kind, because no one selects them. They are found afterward, by asking what a familiar estimator computes when effects differ across units, and they determine the target itself. Having this clear is quite important, because a researcher who never thought about weights has still made a choice about whose effects count.
+
+Weights by design
+While one literature was finding weights it had not chosen, another was choosing them more carefully, as in the synthetic control method of Abadie, Diamond, and Hainmueller (2010), which estimates what California’s cigarette sales would have been without its 1988 tobacco program by building a weighted average of other states. The weights are non-negative, they sum to one, and they are picked so that the average tracks California before the program. Because they are reported state by state, a reader can see which states the comparison depends on.
+
+Hainmueller (2012) applied the same logic to individual data through entropy balancing, which skips the propensity model and instead solves directly for weights that equate chosen covariate moments between treated and control groups, although balance on observed moments, however exact, says nothing about unobserved confounders. The idea has a precedent in survey calibration, where Deville and Särndal (1992) constructed weights that reproduce known population totals, and Ben-Michael, Feller, Hirshberg, and Zubizarreta (2021) review the whole family of balancing methods.
+
+However, designed weights and discovered weights are the same kind of object. Chattopadhyay and Zubizarreta (2023) show that the weights implied by a linear regression solve a convex optimization problem of the same form as balancing weights. Let me be more specific. The outcome weights of a regression with estimation weights wᵢ are the solution to
+
+minimize Σ aᵢ² / wᵢ subject to Σ aᵢDᵢ = 1 and Σ aᵢXᵢ = 0
+
+So, with an intercept among the controls, the weights on the treated sum to one, the weights on the controls sum to minus one, and the two weighted groups have identical means of the included covariates. In short, regression is a weighting estimator that balances exactly what it controls for, and its weights can be computed and inspected before any outcome is examined.
+
+In addition, semiparametric theory states the connection in general terms. However, the object it delivers is a weight on the regression function, whose sample analogue weights the observed outcomes, and it has to be kept apart from an effect weight. Consider a target that is a continuous linear functional of the regression function m(d, x) = E[Y | D = d, X = x], such as the average treatment effect E[m(1, X) − m(0, X)] under unconfoundedness. For such a target, there is a unique square-integrable function α(D, X), called the Riesz representer, so that the target equals E[α(D, X) m(D, X)]. For example, for the average treatment effect the representer is
+
+α(D, X) = D / e(X) − (1 − D) / (1 − e(X))
+
+which is the inverse propensity weight of the previous section, and it is negative for every untreated unit. Those negative values are no defect, since a comparison has to subtract the untreated outcomes, and in fact E[α(D, X) | X] = 0. Then, Chernozhukov, Newey, and Singh (2022) showed how to estimate the representer directly, without knowing its form in advance. In addition, a recent preprint by Kato (2026) shows that, under specific model specifications, entropy balancing and stable balancing weights are dual solutions of that estimation problem under two different loss functions.
+
+However, the representer depends on the target. For the family of estimands of the previous section, it is
+
+α(D, X) = (h(X) / E[h(X)]) × (D − e(X)) / (e(X)(1 − e(X)))
+
+so that the average effect in the population and the overlap population have different representers. This is why regression and inverse-probability weighting give different answers in Figure 2. In short, the starting point is the parameter the researcher wants, and inverse probabilities, balancing weights, and regression weights each approximate the weighting function of the parameter they target.
+
+What changed, and what is still argued
+The discovery of unchosen weights changed what the word is used for. Before, weights were a tool for repairing an estimate. Now, they are also a way of describing one. Under an identifying assumption, a linear estimator can be written as a weighted sum of unit-level effects, so that the effect weights say whose effects count and by how much. In my view, this is the most useful meaning of the word today, and the debate about negative weights is one application of it.
+
+Negative weights matter in this debate because they allow an estimand to have the opposite sign from every effect it averages. One reaction was to replace the estimator. For example, de Chaisemartin and D’Haultfœuille’s survey covers the difference-in-differences alternatives, which compute clean comparisons first and then average them with weights the researcher states.
+
+However, a different reaction asked whether the negative weights are the right object to examine. Borusyak and Hull (2024) distinguish two kinds of weights. 1) Ex-post weights depend on the realized treatment assignment. 2) Ex-ante weights average the ex-post weights over the assignments that could have occurred. In a design-based specification, where the controls capture the expected treatment, the ex-ante weights are convex even when some ex-post weights are negative. The two kinds answer different questions, since an ex-ante guarantee says nothing about the weights in a particular realized assignment, and negative ex-post weights do not refute the design-based reading. So the choice between them depends on which mode of inference suits the empirical design.
+
+In turn, Kolesár and Plagborg-Møller (2025) bring the same question to macroeconomics. They show that local projections and vector autoregressions that use an observed shock estimate a positively weighted average of marginal effects, however nonlinear the economy is, and they trace the underlying result to Yitzhaki (1996). However, when the shock is observed only through a proxy, positive weights are guaranteed only under an additional condition, for example that the proxy rise on average with the shock. And when the shock is isolated by controlling for other variables, as in recursive identification, they require that the residualized shock be unpredictable by those controls in any nonlinear way. On the other hand, identification through heteroskedasticity or non-Gaussianity carries no guarantee at all.
+
+How much can a negative weight distort an estimand? It depends on the total negative weight and on the heterogeneity of the effects, and a simple bound shows it. Suppose the effect weights sum to one, the negative ones add up to −M, and every effect lies between a lowest value τ₁ and a highest value τ₂. Then the estimand lies between
+
+τ₁ − M(τ₂ − τ₁) and τ₂ + M(τ₂ − τ₁)
+
+So a sign reversal with positive effects requires M(τ₂ − τ₁) > τ₁, that is, enough negative weight and enough heterogeneity at the same time. For example, in the panel example of Figure 4, M = 0.5 and the effects range from 1 to 4, so that the lower bound is 1 − 0.5 × 3 = −0.5, which is the coefficient the regression delivers. In short, negative weights are necessary for this kind of reversal, but their presence alone does not produce it, as Figure 5 shows.
+
+
+
+
+This brings me back to the paper that inspired this essay. Hull (2026) replicated 1,430 staggered-adoption specifications from 116 published economics papers and compared two-way fixed effects with the modern estimators. He finds that the median share of treated observations with a negative weight is about 8 percent, and that negative weights carry a median of 1.4 percent of the total absolute weight. The sign of the estimate changes in 12 to 15 percent of comparisons. However, his baseline model puts the probability of obtaining a statistically significant two-way fixed effects estimate with the wrong sign between 0.7 and 2.4 percent, and the underlying estimands are correlated at 0.91 to 0.97. In addition, the modern estimators cost precision, since their standard errors are on average 9 to 40 percent larger depending on the method. A difference between estimators need not come from negative weights either, because sampling noise and aggregation choices contribute as well. Still, Hull has said plainly that this is no argument for abandoning the modern estimators, because sign reversals are common in some specifications.
+
+However, positive weights do not settle the matter either, because a convex average is still an average over a particular group. Poirier and Słoczyński (2026) ask how large the subpopulation can be whose average effect a weighted estimand represents, and they provide a bound that can be computed in each application. With nonnegative weights and unrestricted heterogeneity, the bound is the average weight divided by the largest weight. For example, in Figure 2 the average of e(X)(1 − e(X)) is 0.144 and its largest value is 0.25, so that the largest subpopulation whose average effect the regression estimand can represent, whatever the pattern of effects, is 0.144 / 0.25, or 57.6 percent of the population, even though the sample is representative and every weight is positive. In short, positive weights protect the sign of the estimand when all effects share a sign, but they say nothing about whether it describes the population the researcher had in mind.
+
+Finally, how to trade a guaranteed sign against a loss of precision has no general answer, and it has to be settled design by design. My guess is that the Riesz representer view will end up mattering more for practice than the negative-weights debate, because it starts from the parameter the researcher wants to estimate and asks which weights represent it.
+
+What we mean by a weight
+So what do we mean by a weight? In this essay, I have described four meanings. 1) A weight can be a statement about noise, chosen to make an estimate precise. 2) It can be a statement about sampling, chosen to make a sample resemble a population. 3) It can be a statement about assignment, chosen to construct a counterfactual. 4) And it can be a description of an estimator, found by asking whose effects a coefficient averages. These purposes need not coincide, even when the formulas look alike.
+
+For most of the history of econometrics, the question was how to choose weights so as to estimate a parameter better. However, the recent literature reverses the question and asks which parameter a given set of weights estimates. This reversal is relevant because an estimator can be precise, consistent for its own estimand, and computed on a representative sample, and still estimate something other than the effect the researcher meant to report.
+
+In short, my advice for applied work is the following. Before using a weight, a researcher should say which purpose it serves, as Solon, Haider, and Wooldridge urged. Then, after estimating, she should examine the implied weights, even when the regression is unweighted. She should ask which observations determine the estimate, whose effects it averages, whether any effect weights are negative, and how closely the weighted population resembles the population of interest. Software for these checks exists, including the lmw package in R for the implied weights of a regression and the causalrep package in Stata for the size of the subpopulation an estimate represents.
+
+Further reading
+Solon, Haider, and Wooldridge (2015), “What Are We Weighting For?,” Journal of Human Resources 50(2), 301-316. The clearest statement of why the motive for weighting has to be named before the weights are used.
+
+DuMouchel and Duncan (1983), “Using Sample Survey Weights in Multiple Regression Analyses of Stratified Samples,” Journal of the American Statistical Association 78(383), 535-543. Shows that the decision to weight a regression follows from the assumed population model.
+
+Yitzhaki (1996), “On Using Linear Regressions in Welfare Economics,” Journal of Business and Economic Statistics 14(4), 478-486. An early and clear account of the weights inside an ordinary regression slope.
+
+Heckman, Urzúa, and Vytlacil (2006), “Understanding Instrumental Variables in Models with Essential Heterogeneity,” Review of Economics and Statistics 88(3), 389-432. Derives the weights instrumental variables place on marginal treatment effects for general instruments.
+
+Aronow and Samii (2016), “Does Regression Produce Representative Estimates of Causal Effects?,” American Journal of Political Science 60(1), 250-267. Introduces the effective sample and shows how far it can drift from the nominal one.
+
+Słoczyński (2022), “Interpreting OLS Estimands When Treatment Effects Are Heterogeneous: Smaller Groups Get Larger Weights,” Review of Economics and Statistics 104(3), 501-509. A short paper whose title states the result.
+
+de Chaisemartin and D’Haultfœuille (2020), “Two-Way Fixed Effects Estimators with Heterogeneous Treatment Effects,” American Economic Review 110(9), 2964-2996. The paper that made negative weights a standard concern in applied work.
+
+Goldsmith-Pinkham, Hull, and Kolesár (2024), “Contamination Bias in Linear Regressions,” American Economic Review 114(12), 4015-4051. Extends the weighting analysis to regressions with several treatments.
+
+Borusyak and Hull (2024), “Negative Weights Are No Concern in Design-Based Specifications,” AEA Papers and Proceedings 114, 597-600. Four pages that separate ex-post from ex-ante weights.
+
+Chattopadhyay and Zubizarreta (2023), “On the Implied Weights of Linear Regression for Causal Inference,” Biometrika 110(3), 615-629. Shows how to compute and diagnose the weights a regression assigns to each observation.
+
+Ben-Michael, Feller, Hirshberg, and Zubizarreta (2021), “The Balancing Act in Causal Inference,” arXiv:2110.14831. A review of balancing weights and their link to semiparametric theory.
+
+Kolesár and Plagborg-Møller (2025), “Dynamic Causal Effects in a Nonlinear World: The Good, the Bad, and the Ugly,” Journal of Business and Economic Statistics 43(4), 737-754. Carries the weighted-average interpretation into impulse response estimation.
+
+Poirier and Słoczyński, “Quantifying the Internal Validity of Weighted Estimands,” arXiv:2404.14603. Asks how many people a positively weighted estimate can speak for.
+
+Hull (2026), “How Different are Different Differences-in-Differences? A Large-Scale Meta-Analysis,” NBER Working Paper 35974. Large-sample evidence on how often negative weights change published conclusions.
+
+Li, Morgan, and Zaslavsky (2018), “Balancing Covariates via Propensity Score Weighting,” Journal of the American Statistical Association 113(521), 390-400. Defines the overlap population and shows how to target it with weights.
